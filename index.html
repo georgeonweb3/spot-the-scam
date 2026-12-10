@@ -495,6 +495,18 @@ document.getElementById("btn-share-card").onclick = downloadCard;
     if (og) og.setAttribute("content", `Spot the Scam — score to beat: ${s}`);
   }
 })();
+/* Screenshot/QA states: ?state=game|reveal|end renders a deterministic game state */
+(function(){
+  const st = new URLSearchParams(location.search).get("state");
+  if (!st) return;
+  G = newGame(); show("scr-game"); startRound();
+  if (st === "reveal"){ answer(ROUNDS[0].label); }
+  if (st === "end"){
+    for (let i=0;i<ROUNDS.length;i++){ answer(ROUNDS[G.i].label); if (i<ROUNDS.length-1){ G.i++; startRound(); } }
+    endGame();
+  }
+  if (st === "game" || st === "reveal" || st === "end"){ clearInterval(G.timer); }
+})();
 </script>
 </body>
 </html>
